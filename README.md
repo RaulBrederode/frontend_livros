@@ -1,16 +1,89 @@
-# React + Vite
+# Catálogo de Livros — Frontend React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Objetivo
 
-Currently, two official plugins are available:
+Interface frontend desenvolvida com **React** e **Vite** que consome a API de livros construída em Python com Flask (Lista de Exercícios 1). A página exibe o título **Catálogo de Livros** e um botão **Buscar Livros**. Ao clicar no botão, a aplicação faz uma requisição `GET /livros` à API e mostra na tela os livros retornados (ID, título, autor e ano).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Atividade da disciplina Programação — Web Coding.
 
-## React Compiler
+## Tecnologias
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- JavaScript (`fetch`, `async/await`)
+- API Flask (repositório separado)
 
-## Expanding the Oxlint configuration
+## Pré-requisitos
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- [Node.js](https://nodejs.org/) instalado
+- API de livros em execução: https://github.com/RaulBrederode/api-livros-flask
+
+## Instalação
+
+```bash
+npm install
+```
+
+## Execução
+
+Os dois servidores precisam estar em execução ao mesmo tempo.
+
+**1. API Flask** (no repositório da API, com o ambiente virtual ativado):
+
+```bash
+python app.py
+```
+
+A API ficará disponível em `http://127.0.0.1:5000`.
+
+**2. Aplicação React** (neste repositório):
+
+```bash
+npm run dev
+```
+
+Abra no navegador o endereço exibido no terminal (normalmente `http://localhost:5173`).
+
+## Integração com a API (proxy do Vite)
+
+Para evitar o bloqueio por política de origem (CORS) em desenvolvimento, o `vite.config.js` encaminha as requisições iniciadas com `/api` para o servidor Flask:
+
+| Requisição do React | Encaminhada para                  |
+|---------------------|-----------------------------------|
+| `/api/livros`       | `http://127.0.0.1:5000/livros`    |
+
+Se alterar o `vite.config.js`, reinicie o servidor do Vite.
+
+## Como funciona
+
+1. Ao abrir a página, nenhum dado é solicitado: aparecem apenas o título e o botão.
+2. Ao clicar em **Buscar Livros**, a função associada ao `onClick` executa um `fetch()` do tipo GET.
+3. A resposta é verificada (`response.ok`) e convertida com `response.json()`.
+4. Os livros são armazenados no estado do componente (`useState`).
+5. A lista é renderizada com `map()`, usando o `id` do livro como `key`.
+6. Durante a consulta, é exibida a mensagem "Carregando livros...". Se ocorrer falha ou a API estiver indisponível, é exibida uma mensagem de erro.
+
+## Testes realizados
+
+- [x] Página abre com título e botão, sem livros na tela
+- [x] Clique no botão exibe os três livros retornados pela API
+- [x] Mensagem de carregamento durante a consulta
+- [x] Mensagem de erro com a API Flask desligada
+
+## Estrutura do projeto
+
+```
+frontend_livros/
+├── public/
+├── src/
+│   ├── App.jsx
+│   ├── App.css
+│   └── main.jsx
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+## Autor
+
+Raul Brederode — https://github.com/RaulBrederode
