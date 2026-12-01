@@ -16,7 +16,7 @@ Atividade da disciplina Programação — Web Coding.
 ## Pré-requisitos
 
 - [Node.js](https://nodejs.org/) instalado
-- API de livros em execução: https://github.com/RaulBrederode/api-livros-flask
+- API de livros em execução: https://github.com/RaulBrederode/api_livros
 
 ## Instalação
 
